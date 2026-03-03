@@ -1,6 +1,11 @@
 import { Outlet, NavLink } from "react-router-dom";
+import { useKanbanBoard } from "../hooks/useKanbanBoard";
+
+export type KanbanBoardContextValue = ReturnType<typeof useKanbanBoard>;
 
 export default function Layout() {
+  const kanbanBoard = useKanbanBoard();
+
   return (
     <>
       <nav
@@ -32,7 +37,7 @@ export default function Layout() {
         </NavLink>
       </nav>
       <main style={{ padding: "1.5rem" }}>
-        <Outlet />
+        <Outlet context={kanbanBoard} />
       </main>
     </>
   );
